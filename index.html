@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Surat Penawaran Harga &amp; RAB Kanopi - Berkah Jaya</title>
   <style>
+    td input.note-input {
+  width: 100%;
+  min-width: 130px;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+.bj-btn-add { background: #2563eb; color: #fff; }
+.bj-btn-del {
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media print {
+  .bj-btn-add, .bj-btn-del, th.col-act, td.col-act { display: none !important; }
+  td input.note-input { border: 0; padding: 0; background: transparent; }
+}
+
     @page { size: A4; margin: 14mm; }
     * { box-sizing: border-box; }
     body {
