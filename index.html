@@ -42,8 +42,6 @@
       cursor: pointer;
     }
     .bj-btn-pdf { background: #111827; color: #fff; }
-    .bj-btn-html { background: #0f766e; color: #fff; }
-    .bj-btn-wa { background: #16a34a; color: #fff; }
     .bj-btn-add { background: #2563eb; color: #fff; }
     .bj-btn-reset { background: #e5e7eb; color: #111827; }
     .bj-btn-del {
@@ -164,8 +162,6 @@
   <div class="sheet">
     <div class="bj-toolbar">
       <button type="button" class="bj-btn bj-btn-pdf" onclick="window.print()">Simpan / Cetak PDF</button>
-      <button type="button" class="bj-btn bj-btn-html" onclick="downloadEditedHtml()">Download HTML Hasil Edit</button>
-      <button type="button" class="bj-btn bj-btn-wa" onclick="sendRevisiToWa()">Kirim Revisi ke WA</button>
       <button type="button" class="bj-btn bj-btn-add" onclick="addRabRow('B')">+ Tambah Item / Baris</button>
       <button type="button" class="bj-btn bj-btn-reset" onclick="resetDefaults()">Reset Angka Awal</button>
     </div>
@@ -393,54 +389,6 @@
         if (note) note.value = '';
       });
       recalculate();
-    }
-
-    function downloadEditedHtml() {
-      recalculate();
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('input, textarea, select').forEach((el) => {
-        if (el.tagName === 'TEXTAREA') {
-          el.textContent = el.value;
-        } else if (el.type === 'checkbox' || el.type === 'radio') {
-          if (el.checked) el.setAttribute('checked', 'checked');
-          else el.removeAttribute('checked');
-        } else {
-          el.setAttribute('value', el.value);
-        }
-      });
-      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'sph-rab-kanopi-berkah-jaya-revisi.html';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    function sendRevisiToWa() {
-      recalculate();
-      const klien = document.getElementById('klien').value;
-      const lokasi = document.getElementById('lokasi').value;
-      const total = document.getElementById('grand-total').textContent;
-      const notes = Array.from(document.querySelectorAll('#rab-table tbody tr.item-row'))
-        .map((r) => {
-          const label = r.querySelector('td:nth-child(2) input')?.value || r.querySelector('td:nth-child(2)')?.textContent.trim();
-          const note = r.querySelector('.note-input')?.value.trim();
-          return note ? `- ${label}: ${note}` : '';
-        })
-        .filter(Boolean);
-
-      const lines = [
-        'Halo Berkah Jaya (Risma Nurmayanti), revisi SPH & RAB Kanopi (Atap uPVC Double Layer):',
-        'Klien: ' + klien,
-        'Lokasi: ' + lokasi,
-        'Total estimasi: ' + total,
-        ...(notes.length ? ['Catatan revisi:', ...notes] : []),
-        'Link: ' + window.location.href
-      ];
-      window.open('https://wa.me/6282130592290?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     }
 
     document.querySelectorAll('#rab-table tbody tr.item-row').forEach(bindRowEvents);
