@@ -64,6 +64,22 @@
     }
     .kop h1 { margin: 0; font-size: 22px; letter-spacing: 0.4px; }
     .kop p { margin: 3px 0; font-size: 13px; color: #374151; }
+    .kop-date {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .kop-date label { font-size: 13px; font-weight: 700; color: #111827; }
+    .kop-date input.date-input {
+      padding: 5px 8px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #1f2937;
+      background: #ffffff;
+    }
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -150,7 +166,7 @@
       .table-wrap { overflow: visible; }
       table { min-width: 0; }
       .bj-toolbar, .bj-btn-reset, .bj-btn-add, .bj-btn-del, th.col-act, td.col-act { display: none !important; }
-      input, td input.cell-input, td input.note-input {
+      input, td input.cell-input, td input.note-input, .kop-date input.date-input {
         border: 0;
         padding: 0;
         background: transparent;
@@ -173,10 +189,9 @@
         <p>Alamat: Jl. Jarakosta, RT.001/RW.003, Bekasi</p>
         <p>WhatsApp: 0821-3059-2290</p>
       </div>
-      <div style="text-align:right;">
-        <p><strong>No:</strong> 001/SPH-BJ/XII/2026</p>
-        <p><strong>Tanggal:</strong> 27 Desember 2026</p>
-        <p><strong>Paket:</strong> All-In Terima Beres (Tanpa DP)</p>
+      <div class="kop-date">
+        <label for="tgl-surat">Tanggal:</label>
+        <input id="tgl-surat" class="date-input" type="date" value="2026-12-27" />
       </div>
     </div>
 
@@ -298,7 +313,7 @@
         <h3>Ringkasan Biaya</h3>
         <div class="tot-line"><span>Subtotal Bagian A</span><strong id="sub-a">Rp0</strong></div>
         <div class="tot-line"><span>Subtotal Bagian B</span><strong id="sub-b">Rp0</strong></div>
-        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp0</span></div>
+        <div class="tot-line tot-main"><span>Total Keseluruhan</span><span id="grand-total">Rp0</strong></div>
       </div>
       <div class="box">
         <h3>Termin Pembayaran (Tanpa DP)</h3>
@@ -388,6 +403,7 @@
         const note = row.querySelector('.note-input');
         if (note) note.value = '';
       });
+      document.getElementById('tgl-surat').value = '2026-12-27';
       recalculate();
     }
 
